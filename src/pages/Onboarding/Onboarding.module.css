@@ -1,0 +1,125 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--kraft);
+}
+
+/* ── 배경 ── */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: radial-gradient(ellipse at center, #EBE1CF 0%, #D9CDB8 100%);
+}
+
+.backdropTitle {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+
+.backdropSub {
+  font-size: 14px;
+  color: var(--brass);
+  letter-spacing: 0.1em;
+}
+
+/* ── 문 ── */
+.doorLeft,
+.doorRight {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #6B4F35 0%,
+    #7A5C40 15%,
+    #8B6A4A 30%,
+    #7A5C40 45%,
+    #6B4F35 60%,
+    #7A5C40 75%,
+    #6B4F35 100%
+  );
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+}
+
+.doorLeft  { left: 0;  border-right: 3px solid var(--ink); }
+.doorRight { right: 0; border-left: 3px solid var(--ink); }
+
+.doorLeftOpen  { transform: translateX(-100%); }
+.doorRightOpen { transform: translateX(100%); }
+
+/* 문 장식 패널 */
+.panelTop,
+.panelBottom {
+  width: 70%;
+  border: 2px solid rgba(0,0,0,0.25);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+}
+
+.panelTop    { height: 35%; }
+.panelBottom { height: 45%; }
+
+/* 문 손잡이 */
+.knobLeft,
+.knobRight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #E8C97A, var(--brass));
+  border: 1.5px solid rgba(0,0,0,0.3);
+}
+
+.knobLeft  { right: 16px; }
+.knobRight { left: 16px; }
+
+/* ── 도 선생 + 대화 ── */
+.dialogArea {
+  position: absolute;
+  bottom: var(--space-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  animation: fadeUp 0.4s ease-out;
+}
+
+/* DoSaengnim 컴포넌트 float 애니메이션 */
+.dialogArea > svg {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}

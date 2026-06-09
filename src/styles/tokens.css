@@ -1,0 +1,21 @@
+:root {
+  --paper: #F4EDE0;
+  --kraft: #EBE1CF;
+  --ink: #3A3028;
+  --terracotta: #C66B3D;
+  --sage: #7C9070;
+  --brass: #B08D57;
+
+  --font-sans: 'Noto Sans KR', sans-serif;
+  --font-serif: 'Noto Serif KR', serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+}

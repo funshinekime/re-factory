@@ -1,0 +1,60 @@
+.box {
+  position: relative;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  max-width: 480px;
+  cursor: pointer;
+  user-select: none;
+
+  /* 닌텐도식 그림자 — 오프셋만, 블러 없음 */
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* mood별 테두리 색 변형 */
+.box.welcome   { border-color: var(--brass); box-shadow: 4px 4px 0 var(--brass); }
+.box.listening { border-color: var(--sage);  box-shadow: 4px 4px 0 var(--sage); }
+.box.summon    { border-color: var(--terracotta); box-shadow: 4px 4px 0 var(--terracotta); }
+.box.praise    { border-color: var(--sage);  box-shadow: 4px 4px 0 var(--sage); }
+
+.speaker {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brass);
+  margin-bottom: var(--space-xs);
+  letter-spacing: 0.05em;
+}
+
+.text {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.7;
+  min-height: 1.7em;
+}
+
+.cursor {
+  display: inline-block;
+  animation: blink 0.7s step-end infinite;
+  color: var(--brass);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.next {
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-md);
+  font-size: 11px;
+  color: var(--brass);
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(3px); }
+}

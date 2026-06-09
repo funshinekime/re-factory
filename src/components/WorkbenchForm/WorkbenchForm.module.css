@@ -1,0 +1,269 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-xl);
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Form ── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--ink);
+}
+
+/* 유형 선택 */
+.typeRow {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.typeCard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-sm) var(--space-xs);
+  border: 2px solid var(--kraft);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.typeCard:hover {
+  border-color: var(--brass);
+}
+
+.typeCardActive {
+  border-color: var(--terracotta);
+  background: #FDF6EE;
+}
+
+.typeEmoji { font-size: 20px; }
+.typeLabel { font-size: 13px; font-weight: 700; color: var(--ink); }
+.typeDesc  { font-size: 11px; color: var(--brass); text-align: center; }
+
+.hidden { display: none; }
+
+/* 필드 */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.fieldHighlight {
+  background: #FDF6EE;
+  border: 1.5px solid var(--terracotta);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.guideToggle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--kraft);
+  color: var(--brass);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.guide {
+  font-size: 12px;
+  color: var(--brass);
+  background: var(--kraft);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  line-height: 1.6;
+}
+
+.input,
+.textarea {
+  background: white;
+  border: 1.5px solid var(--kraft);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color 0.15s;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--terracotta);
+}
+
+.tagPreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: 2px;
+}
+
+.tag {
+  font-size: 12px;
+  background: var(--sage);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.fieldHint {
+  font-size: 11px;
+  color: var(--terracotta);
+  margin-top: 2px;
+}
+
+/* 버튼 */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.cancelBtn {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-sm);
+  background: var(--kraft);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.saveBtn {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-sm);
+  background: var(--terracotta);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ── Recall Panel ── */
+.recallPanel {
+  position: sticky;
+  top: var(--space-xl);
+  background: var(--kraft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.recallEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  flex: 1;
+  text-align: center;
+  color: var(--brass);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: var(--space-xl) 0;
+}
+
+.recallEmptyIcon { font-size: 36px; }
+
+.recallTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recallList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.recallCard {
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.recallCardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.recallType { font-size: 16px; }
+
+.recallCardTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+}
+
+.recallScore {
+  font-size: 11px;
+  color: var(--brass);
+}
+
+.recallQuote {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.6;
+  border-left: 3px solid var(--terracotta);
+  padding-left: var(--space-sm);
+  font-style: italic;
+}
+
+.recallTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.recallTag {
+  font-size: 11px;
+  background: var(--kraft);
+  color: var(--brass);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
